@@ -1,5 +1,7 @@
 module Main where
 
+import Tokenizer
+
 main :: IO ()
 main = do
     putStrLn "Hallo von HasCalc!"
