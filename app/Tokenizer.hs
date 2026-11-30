@@ -1,4 +1,5 @@
 module Tokenizer where
+import Data.Char (isDigit)
 
 data Token = TPlus
            | TMinus
@@ -19,4 +20,7 @@ tokenize (c:cs)
   | c == '/' = TDiv : tokenize cs
   | c == '(' = TLParen : tokenize cs
   | c == ')' = TRParen : tokenize cs
+--  | isDigit c = TNum (read [c]) : tokenize cs
+  | isDigit c = TNum (read head): tokenize tail
   | otherwise = error ("Unbekanntes Zeichen: " ++ [c])
+  where (head, tail) = span isDigit (c:cs)
